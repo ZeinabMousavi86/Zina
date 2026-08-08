@@ -1,0 +1,134 @@
+/* فونت شبنم */
+@font-face {
+  font-family: 'Shabnam';
+  src: url('../assets/fonts/Shabnam-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('../assets/fonts/Shabnam-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('../assets/fonts/Shabnam.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('../assets/fonts/Shabnam-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Shabnam';
+  src: url('../assets/fonts/Shabnam-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+
+
+
+body {
+  font-family: 'Shabnam', sans-serif;
+
+}
+
+
+
+
+
+
+
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  right:0;
+  width:0;
+  height:2px;
+  background:#ff8d8d68;
+  transition:.3s;
+}
+.nav-link:hover::after{
+  width:100%;
+}
+
+.hamburger.active span:nth-child(1){
+  transform: translateY(10px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2){
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3){
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+
+@keyframes wave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.wave-gradient {
+  background-size: 200% 200%;
+  animation: wave 5s ease infinite;
+}
+
+
+
+
+
+.project-card img{
+
+    border-radius:22px;
+
+    border:2px solid rgba(255,255,255,.5);
+
+}
+
+
+
+
+
+
+
+
+
+
+#projects-wrapper{
+    -ms-overflow-style:none;
+    scrollbar-width:none;
+}
+
+#projects-wrapper::-webkit-scrollbar{
+    display:none;
+}
+
+
+
+
+
+.slider-nav {
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.slider:hover .slider-nav {
+    opacity: 1;
+    pointer-events: auto;
+}

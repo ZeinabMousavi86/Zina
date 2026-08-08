@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="js/main.js" defer></script>
+
+  <script src="js/projects.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>Zina | Zeinab Mousavi</title>
+
+</head>
+
+<body style="font-family: Shabnam, sans-serif;"
+  class="font-face-Shabnam bg-[radial-gradient(circle_at_left_top,#4c0000_0%,#0b0000_80%)]">
+  <div class="min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-7xl mx-auto">
+      <header id="header"
+        class="lg:sticky  p-2 fixed top-5 w-full  z-50 transition-all duration-300 backdrop-blur-md shadow-[0_0_2px_rgba(255,255,255,0.60)] bg-white/5  rounded-full">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="flex items-center justify-between h-16 px-5">
+            <button id="menuBtn" class="hamburger md:hidden flex flex-col gap-1.5">
+              <span class="w-6 h-0.5 bg-white block"></span>
+              <span class="w-6 h-0.5 bg-white block"></span>
+              <span class="w-6 h-0.5 bg-white block"></span>
+            </button>
+
+            <div class="p-5 shrink-0 w-24 lg:w-32 md:justify-betwean">
+              <img src="assets/images/logo.png">
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-10 font-medium">
+              <a href="#About" class="nav-link text-lg text-white font-light hover:text-red-300">درباره من</a>
+              <a href="#Approach" class="nav-link text-lg text-white font-light hover:text-red-300">رویکرد زینا</a>
+              <a href="#Skills" class="nav-link text-lg text-white font-light hover:text-red-300">مهارت‌ها</a>
+              <a href="#projects" class="nav-link text-lg text-white font-light hover:text-red-300">نمونه‌کارها</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+              <a href="tel:09390686165" class="w-7 h-7 lg:w-10 lg:h-10">
+                <img src="assets/icon/call.png" alt="call">
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="fixed bottom-6 mr-5 z-50 flex items-center gap-4">
+        <button id="musicBtn"
+          class="relative flex h-20 w-20  items-center justify-center rounded-full backdrop-blur-md bg-white/5 shadow-[0_0_2px_rgba(255,255,255,0.6)]">
+
+          <div class="absolute inset-0 rounded-full border border-white/20 animate-ping opacity-30"></div>
+
+          <img src="assets/icon/music.png" alt="Music" class="relative h-7 w-7">
+        </button>
+        <div id="musicPlayer"
+          class="overflow-hidden w-0 opacity-0 h-20 rounded-full backdrop-blur-md bg-white/5 shadow-[0_0_2px_rgba(255,255,255,0.6)] transition-all duration-500">
+
+          <div id="musicContent"
+            class="flex flex-col justify-center w-[280px] lg:w-[400px] h-full px-2 lg:px-5 py-2 opacity-0 transition-opacity duration-300">
+
+            <p id="musicTitle" class="text-center text-[15px] font-thin text-[#fbc1c1] font-medium truncate">
+            </p>
+
+            <div class="flex items-center gap-2 mt-2">
+              <input id="progressBar" dir="ltr" type="range" min="0" max="100" value="0"
+                class="flex-1 h-[2px] accent-[#d84141] mx-5">
+            </div>
+
+            <div class="flex items-center pl-[60px] lg:pl-[110px] justify-center gap-5 mt-2">
+
+              <button id="playlistBtn" class="text-white hover:scale-110 pl-[20px] lg:pl-[60px] transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-current">
+                  <path d="M3 5h12v1.5H3z" />
+                  <path d="M3 10h12v1.5H3z" />
+                  <path d="M3 15h8v1.5H3z" />
+                  <path d="M18 5v9.2a2.8 2.8 0 1 0 1.8 2.6V8h2.2V5z" />
+                </svg>
+              </button>
+
+              <button id="nextBtn" class="text-white hover:scale-110 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+
+                  <path d="M4 5v14l9-7-9-7z" />
+                  <path d="M13 5v14l9-7-9-7z" />
+
+                </svg>
+              </button>
+
+              <button id="playPauseBtn" class="text-white hover:scale-110 transition">
+
+                <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-current">
+                  <path d="M7 5h4v14H7z" />
+                  <path d="M13 5h4v14h-4z" />
+                </svg>
+
+                <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                  class="w-6 h-6 fill-current hidden">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+
+              </button>
+
+              <button id="prevBtn" class="text-white hover:scale-110 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 fill-current">
+
+                  <path d="M20 5v14l-9-7 9-7z" />
+                  <path d="M11 5v14L2 12l9-7z" />
+
+                </svg>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div id="playlistPanel" class="absolute bottom-24 right-24 w-[275px] lg:w-[400px] h-auto rounded-[40px] 
+        backdrop-blur-md bg-white/5 shadow-[0_0_2px_rgba(255,255,255,0.6)] opacity-0 invisible scale-95 translate-y-4 
+        origin-bottom-right transition-all duration-300 ease-out">
+
+          <div id="playlistContainer" class="p-4 ">
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div id="overlay"
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm opacity-0 invisible transition duration-300 z-40">
+      </div>
+
+      <aside id="mobileMenu" class="fixed top-9 right-0 w-72 bg-white/10 shadow-[0_0_2.1px_rgba(255,255,255,0.70)] shadow-2xl translate-x-full 
+        transition duration-20 z-50 p-6 rounded-3xl mt-20">
+        <nav class="flex flex-col gap-3 text-lg">
+          <a href="#About" class="text-white font-light hover:text-red-300 pb-3 border-b-2 border-white/10">درباره
+            من</a>
+          <a href="#Approach" class="text-white font-light hover:text-red-300 pb-3 border-b-2 border-white/10">رویکرد
+            زینا</a>
+          <a href="#Skills"
+            class="text-white font-light hover:text-red-300 pb-3 border-b-2 border-white/10">مهارت‌ها</a>
+          <a href="#projects" class="text-white font-light hover:text-red-300 ">نمونه‌کارها</a>
+        </nav>
+
+      </aside>
+
+
+      <div id="About"
+        class="lg:flex items-center justify-center gap-10 px-7 md:px-16 lg:px-16 pt-40  md:pt-16 lg:pt-16 pb-24 md:pb-7">
+
+        <div class="items-center -mb-[350px] md:mb-0 justify-center lg:w-1/2">
+
+          <h1 class="text-[40px] font-bold mb-10 md:mb-2 text-white">من زینب موسوی هستــــــم.</h1>
+
+          <h2 class="text-[23px] md:text-[28px] font-medium mb-5 md:mb-8 text-red-400">طـراح وب و محصول با تمرکز بـر
+            UI/UX</h2>
+
+          <p class="text-[20px] md:text-[22px] font-thin mb-10 md:mb-8 leading-relaxed text-white">
+            زینا حاصل نگاه من به طراحی‌ست؛ </br> جایی که تکنولوژی، زیبایی و قدرت کنار هم قرار می‌گیرند تا تجربه‌ای بهتر
+            برای کاربر ساخته شود.
+          </p>
+
+          <a href="tel:09390686165" class="wave-gradient relative inline-block px-8 py-3 font-bold text-white rounded-full bg-gradient-to-r
+          from-[#b44a4a] via-[#8b1c1c] to-[#b44a4a] bg-[length:200%_100%] bg-right shadow-lg
+          transition-all duration-1000 ease-in-out hover:bg-left hover:scale-105">
+            ارتباط با من
+          </a>
+
+        </div>
+
+        <div class="items-center justify-center lg:w-1/2">
+          <img src="assets/images/zeinab.png" alt="photo" class="opacity-35  md:opacity-100 w-full max-w-screen-lg">
+        </div>
+
+      </div>
+
+      <div id="Approach" class="relative overflow-hidden mt-10">
+
+
+        <div class="relative overflow-hidden pb-10" dir="rtl">
+          <div class="container mx-auto px-6">
+
+            <div class="text-center mb-[90px]">
+              <h2 class="text-4xl font-bold text-white">
+                رویکرد محصول در زینا
+              </h2>
+
+            </div>
+
+            <div
+              class="relative mt-[15px] flex flex-col lg:flex-row items-center lg:items-start justify-between gap-14 lg:gap-0">
+
+              <div
+                class="absolute top-12 left-[9%] right-[9%] hidden lg:block border-b-2 border-dashed border-[#ff7d7d]/60">
+              </div>
+
+              <div class="relative flex flex-col items-center w-full max-w-52 text-center">
+
+                <div class="relative w-[96px] h-[96px] rounded-full border border-[#ff7d7d] bg-[#2e0000] flex 
+                items-center justify-center shadow-[0_0_25px_rgba(229,72,103,.15)] transition-all duration-500 
+                ease-in-out hover:border-[#ff9b9b] hover:shadow-[0_0_45px_rgba(229,72,103,.35)]">
+
+                  <img src="assets/icon/2.png" alt="درک مسئله" class="w-14 h-14 object-contain">
+                </div>
+
+                <h3 class="mt-7 text-white font-bold text-xl">
+                  درک مسئله
+                </h3>
+
+              </div>
+
+              <div class="relative flex flex-col items-center w-full max-w-52 text-center">
+
+                <div class="relative w-[96px] h-[96px] rounded-full border border-[#ff7d7d] bg-[#2e0000] flex 
+                items-center justify-center shadow-[0_0_25px_rgba(229,72,103,.15)] transition-all duration-500 
+                ease-in-out hover:border-[#ff9b9b] hover:shadow-[0_0_45px_rgba(229,72,103,.35)]">
+
+                  <img src="assets/icon/1.png" alt="درک مسئله" class="w-14 h-14 object-contain">
+                </div>
+
+                <h3 class="mt-7 text-white font-bold text-xl">
+                  تحلیل رفتار کاربر
+                </h3>
+
+              </div>
+
+              <div class="relative flex flex-col items-center w-full max-w-52 text-center">
+
+                <div class="relative w-[96px] h-[96px] rounded-full border border-[#ff7d7d] bg-[#2e0000] flex 
+                items-center justify-center shadow-[0_0_25px_rgba(229,72,103,.15)] transition-all duration-500 
+                ease-in-out hover:border-[#ff9b9b] hover:shadow-[0_0_45px_rgba(229,72,103,.35)]">
+
+                  <img src="assets/icon/3.png" alt="درک مسئله" class="w-14 h-14 object-contain">
+                </div>
+
+                <h3 class="mt-7 text-white font-bold text-xl">
+                  طراحی مسیرها
+                </h3>
+
+              </div>
+
+              <div class="relative flex flex-col items-center w-full max-w-52 text-center">
+
+                <div class="relative w-[96px] h-[96px] rounded-full border border-[#ff7d7d] bg-[#2e0000] flex 
+                items-center justify-center shadow-[0_0_25px_rgba(229,72,103,.15)] transition-all duration-500 
+                ease-in-out hover:border-[#ff9b9b] hover:shadow-[0_0_45px_rgba(229,72,103,.35)]">
+
+                  <img src="assets/icon/4.png" alt="درک مسئله" class="w-14 h-14 object-contain">
+                </div>
+
+                <h3 class="mt-7 text-white font-bold text-xl">
+                  ساختاردهی
+                </h3>
+
+              </div>
+
+              <div class="relative flex flex-col items-center w-full max-w-52 text-center">
+
+                <div class="relative w-[96px] h-[96px] rounded-full border border-[#ff7d7d] bg-[#2e0000] flex 
+                items-center justify-center shadow-[0_0_25px_rgba(229,72,103,.15)] transition-all duration-500 
+                ease-in-out hover:border-[#ff9b9b] hover:shadow-[0_0_45px_rgba(229,72,103,.35)]">
+
+                  <img src="assets/icon/5.png" alt="درک مسئله" class="w-14 h-14 object-contain">
+                </div>
+
+                <h3 class="mt-7 text-white font-bold text-xl">
+                  تحویل و توسعه
+                </h3>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="Skills" class=" pt-20 mt-10  px-5">
+
+        <h2 class="text-center text-white text-3xl font-bold mb-20">
+          مهارت‌ها
+        </h2>
+
+
+        <div class="group max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
+
+          <div class=" border border-[#ff7d7d] bg-[rgba(255,125,125,0.04)] rounded-3xl p-5 md:p-7 text-center text-white 
+          transition-all duration-500 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 
+          hover:!blur-none hover:scale-105 hover:-translate-y-2 hover:z-10 shadow-[0_0_25px_rgba(229,72,103,.15)] 
+          hover:shadow-[0_0_45px_rgba(229,72,103,.3)]">
+
+            <img src="assets/icon/wd.png" alt="WD" class="lg:w-[110px] w-[90px] h-auto mx-auto mb-1 select-none" />
+            <h4 class="md:text-xl text-lg  font-black mb-4">
+              طراحی وب
+            </h4>
+
+            <p class="text-sm font-thin leading-7 text-gray-300">
+              طراحی وب‌سایت‌های کاربرمحور با ساختار مشخص و تجربه‌ای روان.
+            </p>
+
+          </div>
+
+
+          <div class=" border border-[#ff7d7d] bg-[rgba(255,125,125,0.04)] rounded-3xl p-7 text-center text-white 
+          transition-all duration-500 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 
+          hover:!blur-none hover:scale-105 hover:-translate-y-2 hover:z-10 shadow-[0_0_25px_rgba(229,72,103,.15)] 
+          hover:shadow-[0_0_45px_rgba(229,72,103,.3)]">
+            <img src="assets/icon/ui.png" alt="WD" class="lg:w-[110px] w-[90px] h-auto mx-auto mb-1 select-none" />
+
+            <h4 class="text-xl font-bold mb-4">
+              رابط کاربری
+            </h4>
+
+            <p class="text-sm font-thin leading-7 text-gray-300">
+              طراحی رابط‌های بصـــری منسجم، مینیمال و هماهنگ با هویت برند. </p>
+
+          </div>
+
+
+          <div class="border border-[#ff7d7d] bg-[rgba(255,125,125,0.04)] rounded-3xl p-7 text-center text-white 
+          transition-all duration-500 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 
+          hover:!blur-none hover:scale-105 hover:-translate-y-2 hover:z-10 shadow-[0_0_25px_rgba(229,72,103,.15)] 
+          hover:shadow-[0_0_45px_rgba(229,72,103,.3)]">
+            <img src="assets/icon/ux.png" alt="WD" class="lg:w-[110px] w-[90px] h-auto mx-auto mb-1 select-none" />
+
+            <h4 class="text-xl font-bold mb-4">
+              تجربه کاربری
+            </h4>
+
+            <p class="text-sm font-thin leading-7 text-gray-300">
+              طراحی مسیرها و تجربه‌هایی کاربرمحور، ساده و قابل‌فهم.
+            </p>
+
+          </div>
+
+
+          <div class="border border-[#ff7d7d] bg-[rgba(255,125,125,0.04)] rounded-3xl p-7 text-center text-white 
+          transition-all duration-500 group-hover:opacity-40 group-hover:blur-[2px] hover:!opacity-100 hover:!blur-none 
+          hover:scale-105 hover:-translate-y-2 hover:z-10 shadow-[0_0_25px_rgba(229,72,103,.15)] 
+          hover:shadow-[0_0_45px_rgba(229,72,103,.3)]">
+
+            <img src="assets/icon/pd.png" alt="PD" class="lg:w-[110px] w-[90px] h-auto mx-auto mb-1 select-none" />
+
+            <h4 class="text-xl font-bold mb-4">
+              طراحی محصول
+            </h4>
+
+            <p class="text-sm font-thin leading-7 text-gray-300">
+              طراحی محصول از ایده تا اجرا با تمرکز بر ساختار، کارایی و تجربه کاربری.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div id="projects" class="py-32">
+
+        <div class="max-w-7xl mx-auto px-5">
+
+          <h2 class="text-center text-3xl font-bold text-white mb-14">
+            نمونه کارها
+          </h2>
+
+          <div class="relative slider">
+
+            <button id="prevProject"
+              class="slider-nav text-white/20 absolute left-0 md:-left-8 top-1/2 z-20 -translate-y-1/2 h-11 w-11 rounded-full bg-white/10 backdrop-blur transition-all duration-300">
+
+              ←
+
+            </button>
+
+            <button id="nextProject"
+              class="slider-nav text-white/20 absolute right-0 md:-right-8 top-1/2 z-20 -translate-y-1/2 h-11 w-11 rounded-full bg-white/10 backdrop-blur transition-all duration-300">
+
+              →
+
+            </button>
+
+            <div id="projects-wrapper"
+              class="flex gap-6 overflow-x-scroll overflow-y-hidden scroll-smooth snap-x snap-mandatory mx-2">
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="pt-10 mx-5">
+        <div class="max-w-6xl mx-auto rounded-t-[40px] border border-[#6c5a5a] bg-white/5 px-8 pt-12 pb-5">
+
+          <div class="flex justify-center">
+            <img src="assets/images/logo.png" alt="Zina" class="h-10 object-contain">
+          </div>
+
+          <div class="flex justify-center gap-1 mt-12">
+
+            <a href="tel:09390686165" class="w-14 h-14 rounded-full flex items-center justify-center">
+
+              <img src="assets/icon/call.png" alt="call" class="w-7 h-7 object-contain">
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/Zeinab_Mousavi"
+              class="w-14 h-14 rounded-full flex items-center justify-center">
+
+              <img src="assets/icon/linkedin.png" alt="linkedin" class="w-7 h-7 object-contain">
+
+            </a>
+
+            <a href="https://github.com/ZeinabMousavi86"
+              class="w-14 h-14 rounded-full flex items-center justify-center">
+
+              <img src="assets/icon/github.png" alt="call" class="w-7 h-7 object-contain">
+
+            </a>
+
+          </div>
+
+          <div class="mt-10">
+            <hr class="border-0 h-px bg-gradient-to-r from-transparent via-[#6f5555] to-transparent">
+            <p class="text-center mt-5 text-white text-md font-thin">
+              کلیه حقوق این سایت برای
+              <a href="https://zina.runflare.run/" class="text-[#FF8C8C]">Zina</a>
+              محفوظ می‌باشد.
+            </p>
+
+          </div>
+
+        </div>
+      </footer>
+
+</body>
+
+</html>
+
+</html>
